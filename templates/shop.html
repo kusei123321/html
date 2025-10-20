@@ -1,0 +1,211 @@
+<!-- ===== 2. UPDATED SHOP/PRODUCTS PAGE ===== -->
+<div id="shop-page" class="page-section hidden">
+    <div class="bg-white p-10 shadow-xl rounded-lg">
+        <h2 class="text-3xl font-bold mb-3 text-gray-900">Shop Our Essential Collection</h2>
+        <div class="section-title-line"></div>
+        <p class="text-lg text-gray-600 mb-8">
+            Explore our curated collection of ethically-sourced, high-quality garments designed for longevity and timeless style.
+        </p>
+
+        <!-- Product Grid (6 Products) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-8">
+            
+            <!-- Product Card 1: Kuseli Cap -->
+            <div class="product-card bg-gray-50 border border-gray-200 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition duration-300 relative">
+                <img src="https://placehold.co/600x400/1E3A8A/ffffff?text=Kuseli+Cap" alt="Kuseli Cap" class="w-full h-48 object-cover">
+                <div id="login-overlay-cap" class="login-required-overlay hidden">
+                    <div class="text-center text-white p-4">
+                        <p class="font-semibold mb-2">Please login to shop</p>
+                        <button onclick="navigateTo('login')" class="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition">
+                            Login Now
+                        </button>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="text-xl font-semibold text-gray-900">Kuseli Cap</h3>
+                    <p class="text-gray-600 mb-2">Premium cotton, adjustable fit</p>
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-lg font-bold text-red-700">₱500.00</span>
+                    </div>
+                    <div class="flex items-center mb-3">
+                        <span class="text-sm text-gray-700 mr-2">Quantity:</span>
+                        <input type="number" min="1" value="1" class="quantity-input" id="quantity-cap">
+                    </div>
+                    <div class="flex justify-between space-x-2">
+                        <button onclick="buyNow({ id: 'cap-01', name: 'Kuseli Cap', price: 500.00 }, 'quantity-cap')" class="btn-primary bg-gray-800 text-white text-sm py-2 px-4 rounded-full hover:bg-gray-700 transition font-semibold flex-1">
+                            Buy Now
+                        </button>
+                        <button onclick="addToCart({ id: 'cap-01', name: 'Kuseli Cap', price: 500.00 }, 'quantity-cap')" class="btn-primary bg-red-700 text-white text-sm py-2 px-4 rounded-full hover:bg-red-600 transition font-semibold flex-1">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product Card 2: Casual T-Shirt -->
+            <div class="product-card bg-gray-50 border border-gray-200 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition duration-300 relative">
+                <img src="https://placehold.co/600x400/4B5563/ffffff?text=Casual+T-Shirt" alt="Casual T-Shirt" class="w-full h-48 object-cover">
+                <div id="login-overlay-tshirt" class="login-required-overlay hidden">
+                    <div class="text-center text-white p-4">
+                        <p class="font-semibold mb-2">Please login to shop</p>
+                        <button onclick="navigateTo('login')" class="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition">
+                            Login Now
+                        </button>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="text-xl font-semibold text-gray-900">Casual T-Shirt</h3>
+                    <p class="text-gray-600 mb-2">Soft cotton, comfortable fit</p>
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-lg font-bold text-red-700">₱690.00</span>
+                    </div>
+                    <div class="flex items-center mb-3">
+                        <span class="text-sm text-gray-700 mr-2">Quantity:</span>
+                        <input type="number" min="1" value="1" class="quantity-input" id="quantity-tshirt">
+                    </div>
+                    <div class="flex justify-between space-x-2">
+                        <button onclick="buyNow({ id: 'tshirt-02', name: 'Casual T-Shirt', price: 690.00 }, 'quantity-tshirt')" class="btn-primary bg-gray-800 text-white text-sm py-2 px-4 rounded-full hover:bg-gray-700 transition font-semibold flex-1">
+                            Buy Now
+                        </button>
+                        <button onclick="addToCart({ id: 'tshirt-02', name: 'Casual T-Shirt', price: 690.00 }, 'quantity-tshirt')" class="btn-primary bg-red-700 text-white text-sm py-2 px-4 rounded-full hover:bg-red-600 transition font-semibold flex-1">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product Card 3: Denim Jeans -->
+            <div class="product-card bg-gray-50 border border-gray-200 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition duration-300 relative">
+                <img src="https://placehold.co/600x400/9CA3AF/ffffff?text=Denim+Jeans" alt="Denim Jeans" class="w-full h-48 object-cover">
+                <div id="login-overlay-jeans" class="login-required-overlay hidden">
+                    <div class="text-center text-white p-4">
+                        <p class="font-semibold mb-2">Please login to shop</p>
+                        <button onclick="navigateTo('login')" class="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition">
+                            Login Now
+                        </button>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="text-xl font-semibold text-gray-900">Denim Jeans</h3>
+                    <p class="text-gray-600 mb-2">Classic denim, regular fit</p>
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-lg font-bold text-red-700">₱1,399.00</span>
+                    </div>
+                    <div class="flex items-center mb-3">
+                        <span class="text-sm text-gray-700 mr-2">Quantity:</span>
+                        <input type="number" min="1" value="1" class="quantity-input" id="quantity-jeans">
+                    </div>
+                    <div class="flex justify-between space-x-2">
+                        <button onclick="buyNow({ id: 'jeans-03', name: 'Denim Jeans', price: 1399.00 }, 'quantity-jeans')" class="btn-primary bg-gray-800 text-white text-sm py-2 px-4 rounded-full hover:bg-gray-700 transition font-semibold flex-1">
+                            Buy Now
+                        </button>
+                        <button onclick="addToCart({ id: 'jeans-03', name: 'Denim Jeans', price: 1399.00 }, 'quantity-jeans')" class="btn-primary bg-red-700 text-white text-sm py-2 px-4 rounded-full hover:bg-red-600 transition font-semibold flex-1">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Card 4: Kuseil Basketball Shoes -->
+            <div class="product-card bg-gray-50 border border-gray-200 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition duration-300 relative">
+                <img src="https://placehold.co/600x400/5A3232/ffffff?text=Basketball+Shoes" alt="Kuseil Basketball Shoes" class="w-full h-48 object-cover">
+                <div id="login-overlay-shoes" class="login-required-overlay hidden">
+                    <div class="text-center text-white p-4">
+                        <p class="font-semibold mb-2">Please login to shop</p>
+                        <button onclick="navigateTo('login')" class="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition">
+                            Login Now
+                        </button>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="text-xl font-semibold text-gray-900">Kuseil Basketball Shoes</h3>
+                    <p class="text-gray-600 mb-2">High-performance, comfortable</p>
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-lg font-bold text-red-700">₱1,299.00</span>
+                    </div>
+                    <div class="flex items-center mb-3">
+                        <span class="text-sm text-gray-700 mr-2">Quantity:</span>
+                        <input type="number" min="1" value="1" class="quantity-input" id="quantity-shoes">
+                    </div>
+                    <div class="flex justify-between space-x-2">
+                        <button onclick="buyNow({ id: 'shoes-04', name: 'Kuseil Basketball Shoes', price: 1299.00 }, 'quantity-shoes')" class="btn-primary bg-gray-800 text-white text-sm py-2 px-4 rounded-full hover:bg-gray-700 transition font-semibold flex-1">
+                            Buy Now
+                        </button>
+                        <button onclick="addToCart({ id: 'shoes-04', name: 'Kuseil Basketball Shoes', price: 1299.00 }, 'quantity-shoes')" class="btn-primary bg-red-700 text-white text-sm py-2 px-4 rounded-full hover:bg-red-600 transition font-semibold flex-1">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product Card 5: Premium Hoodie -->
+            <div class="product-card bg-gray-50 border border-gray-200 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition duration-300 relative">
+                <img src="https://placehold.co/600x400/6B7280/ffffff?text=Premium+Hoodie" alt="Premium Hoodie" class="w-full h-48 object-cover">
+                <div id="login-overlay-hoodie" class="login-required-overlay hidden">
+                    <div class="text-center text-white p-4">
+                        <p class="font-semibold mb-2">Please login to shop</p>
+                        <button onclick="navigateTo('login')" class="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition">
+                            Login Now
+                        </button>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="text-xl font-semibold text-gray-900">Premium Hoodie</h3>
+                    <p class="text-gray-600 mb-2">Soft fleece, cozy fit</p>
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-lg font-bold text-red-700">₱1,890.00</span>
+                    </div>
+                    <div class="flex items-center mb-3">
+                        <span class="text-sm text-gray-700 mr-2">Quantity:</span>
+                        <input type="number" min="1" value="1" class="quantity-input" id="quantity-hoodie">
+                    </div>
+                    <div class="flex justify-between space-x-2">
+                        <button onclick="buyNow({ id: 'hoodie-05', name: 'Premium Hoodie', price: 1890.00 }, 'quantity-hoodie')" class="btn-primary bg-gray-800 text-white text-sm py-2 px-4 rounded-full hover:bg-gray-700 transition font-semibold flex-1">
+                            Buy Now
+                        </button>
+                        <button onclick="addToCart({ id: 'hoodie-05', name: 'Premium Hoodie', price: 1890.00 }, 'quantity-hoodie')" class="btn-primary bg-red-700 text-white text-sm py-2 px-4 rounded-full hover:bg-red-600 transition font-semibold flex-1">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product Card 6: Premium Cotton Pants -->
+            <div class="product-card bg-gray-50 border border-gray-200 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition duration-300 relative">
+                <img src="https://placehold.co/600x400/10B981/ffffff?text=Cotton+Pants" alt="Premium Cotton Pants" class="w-full h-48 object-cover">
+                <div id="login-overlay-pants" class="login-required-overlay hidden">
+                    <div class="text-center text-white p-4">
+                        <p class="font-semibold mb-2">Please login to shop</p>
+                        <button onclick="navigateTo('login')" class="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition">
+                            Login Now
+                        </button>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="text-xl font-semibold text-gray-900">Premium Cotton Pants</h3>
+                    <p class="text-gray-600 mb-2">Comfortable cotton, relaxed fit</p>
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-lg font-bold text-red-700">₱999.00</span>
+                    </div>
+                    <div class="flex items-center mb-3">
+                        <span class="text-sm text-gray-700 mr-2">Quantity:</span>
+                        <input type="number" min="1" value="1" class="quantity-input" id="quantity-pants">
+                    </div>
+                    <div class="flex justify-between space-x-2">
+                        <button onclick="buyNow({ id: 'pants-06', name: 'Premium Cotton Pants', price: 999.00 }, 'quantity-pants')" class="btn-primary bg-gray-800 text-white text-sm py-2 px-4 rounded-full hover:bg-gray-700 transition font-semibold flex-1">
+                            Buy Now
+                        </button>
+                        <button onclick="addToCart({ id: 'pants-06', name: 'Premium Cotton Pants', price: 999.00 }, 'quantity-pants')" class="btn-primary bg-red-700 text-white text-sm py-2 px-4 rounded-full hover:bg-red-600 transition font-semibold flex-1">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        <!-- Cart Message Box -->
+        <div id="cart-message-box" class="cart-message-box">
+            Item added to cart!
+        </div>
+    </div>
+</div>

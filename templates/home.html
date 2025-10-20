@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kusei Apparel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <link href="{{ url_for('static', filename='styles.css') }}" rel="stylesheet">
+</head>
+<body class="text-gray-800">
+
+    <div class="header-fixed-top shadow-md">    
+        
+        <div class="bg-red-800 text-white text-xs font-medium text-center py-2">
+            ✨ ETHICAL STYLE | FREE SHIPPING OVER $100 ✨
+        </div>
+
+        
+        <header class="bg-gray-900 text-white shadow-lg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
+                
+                <a href="#" class="text-xl font-extrabold tracking-widest flex items-center" onclick="navigateTo('home'); return false;">
+                    <span class="mr-2 text-red-500">×</span> KUSEI APPAREL
+                </a>
+
+                
+                <div class="flex items-center space-x-6 text-sm">
+                    <!-- Main Pages -->
+                    <nav class="hidden md:flex space-x-6">
+                        <a href="#" class="nav-link text-white hover:text-red-500 transition duration-150" data-page="home" onclick="navigateTo('home'); return false;">Home</a>
+                        <a href="#" class="nav-link text-white hover:text-red-500 transition duration-150" data-page="shop" onclick="navigateTo('shop'); return false;">Shop/Products</a>
+                        <a href="#" class="nav-link text-white hover:text-red-500 transition duration-150" data-page="about" onclick="navigateTo('about'); return false;">About Us</a>
+                        <a href="#" class="nav-link text-white hover:text-red-500 transition duration-150" data-page="contact" onclick="navigateTo('contact'); return false;">Contact</a>
+                    </nav>
+                    
+                    <!-- Cart Link -->
+                    <a href="#" class="auth-link text-white hover:text-red-500 transition duration-150 relative" onclick="navigateTo('cart'); return false;">
+                        Cart
+                        <span id="cart-count" class="absolute -top-1 -right-3 bg-red-500 text-white text-xs font-bold w-4 h-4 rounded-full flex items-center justify-center opacity-0 transition-opacity duration-300">
+                            0
+                        </span>
+                    </a>
+
+                    <!-- Authentication Buttons (Conditional Display) -->
+                    <div id="auth-links" class="flex items-center space-x-4">
+                        <a href="#" class="auth-link text-white hover:text-red-500 transition duration-150" onclick="navigateTo('login'); return false;">Login</a>
+                    </div>
+                    <div id="user-links" class="hidden items-center space-x-4">
+                        <span id="user-display" class="text-white text-sm font-medium"></span>
+                        <button class="bg-gray-700 text-white py-1.5 px-3 rounded-md hover:bg-red-600 transition duration-150" onclick="logoutUser()">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
+
+        <!-- ===== 1. HOME PAGE (Default) ===== -->
+        <div id="home-page" class="page-section">
+            <div class="flex flex-col items-center justify-center min-h-[70vh] text-center p-8 bg-white shadow-xl rounded-lg">
+                <h1 class="text-4xl sm:text-6xl font-black mb-4 tracking-tight text-gray-900">
+                    KUSEI APPAREL
+                </h1>
+                <div class="w-24 h-1 bg-amber-500 my-4"></div>
+                <h2 class="text-xl sm:text-2xl font-medium mb-8 text-gray-700">
+                    Minimalist design. Maximum conscience.
+                </h2>
+                <p class="max-w-xl mb-12 text-lg text-gray-600">
+                    Discover high-quality, sustainable clothing built for enduring style and comfort. Our core philosophy is rooted in simplicity and mindful consumption, creating essential pieces that transcend fleeting trends.
+                </p>
+                <a href="#" onclick="navigateTo('shop'); return false;" class="bg-gray-900 text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-red-700 transition duration-300 transform hover:scale-105">
+                    Shop The New Collection
+                </a>
+            </div>
+        </div>
+
+        <!-- ===== 2. UPDATED SHOP/PRODUCTS PAGE ===== -->
+        <div id="shop-page" class="page-section hidden">
+            <div class="bg-white p-10 shadow-xl rounded-lg">
+                <h2 class="text-3xl font-bold mb-3 text-gray-900">Shop Our Essential Collection</h2>
+                <div class="section-title-line"></div>
+                <p class="text-lg text-gray-600 mb-8">
+                    Explore our curated collection of ethically-sourced, high-quality garments designed for longevity and timeless style.
+                </p>
+
+                <!-- Product Grid (6 Products) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-8">
+                    
+                    <!-- Product Card 1: Kuseli Cap -->
+                    <div class="product-card bg-gray-50 border border-gray-200 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition duration-300 relative">
+                        <img src="https://placehold.co/600x400/1E3A8A/ffffff?text=Kuseli+Cap" alt="Kuseli Cap" class="w-full h-48 object-cover">
+                        <div id="login-overlay-cap" class="login-required-overlay hidden">
+                            <div class="text-center text-white p-4">
+                                <p class="font-semibold mb-2">Please login to shop</p>
+                                <button onclick="navigateTo('login')" class="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition">
+                                    Login Now
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-semibold text-gray-900">Kuseli Cap</h3>
+                            <p class="text-gray-600 mb-2">Premium cotton, adjustable fit</p>
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="text-lg font-bold text-red-700">₱500.00</span>
+                            </div>
+                            <div class="flex items-center mb-3">
+                                <span class="text-sm text-gray-700 mr-2">Quantity:</span>
+                                <input type="number" min="1" value="1" class="quantity-input" id="quantity-cap">
+                            </div>
+                            <div class="flex justify-between space-x-2">
+                                <button onclick="buyNow({ id: 'cap-01', name: 'Kuseli Cap', price: 500.00 }, 'quantity-cap')" class="btn-primary bg-gray-800 text-white text-sm py-2 px-4 rounded-full hover:bg-gray-700 transition font-semibold flex-1">
+                                    Buy Now
+                                </button>
+                                <button onclick="addToCart({ id: 'cap-01', name: 'Kuseli Cap', price: 500.00 }, 'quantity-cap')" class="btn-primary bg-red-700 text-white text-sm py-2 px-4 rounded-full hover:bg-red-600 transition font-semibold flex-1">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product Card 2: Casual T-Shirt -->
+                    <div class="product-card bg-gray-50 border border-gray-200 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition duration-300 relative">
+                        <img src="https://placehold.co/600x400/4B5563/ffffff?text=Casual+T-Shirt" alt="Casual T-Shirt" class="w-full h-48 object-cover">
+                        <div id="login-overlay-tshirt" class="login-required-overlay hidden">
+                            <div class="text-center text-white p-4">
+                                <p class="font-semibold mb-2">Please login to shop</p>
+                                <button onclick="navigateTo('login')" class="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition">
+                                    Login Now
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-semibold text-gray-900">Casual T-Shirt</h3>
+                            <p class="text-gray-600 mb-2">Soft cotton, comfortable fit</p>
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="text-lg font-bold text-red-700">₱690.00</span>
+                            </div>
+                            <div class="flex items-center mb-3">
+                                <span class="text-sm text-gray-700 mr-2">Quantity:</span>
+                                <input type="number" min="1" value="1" class="quantity-input" id="quantity-tshirt">
+                            </div>
+                            <div class="flex justify-between space-x-2">
+                                <button onclick="buyNow({ id: 'tshirt-02', name: 'Casual T-Shirt', price: 690.00 }, 'quantity-tshirt')" class="btn-primary bg-gray-800 text-white text-sm py-2 px-4 rounded-full hover:bg-gray-700 transition font-semibold flex-1">
+                                    Buy Now
+                                </button>
+                                <button onclick="addToCart({ id: 'tshirt-02', name: 'Casual T-Shirt', price: 690.00 }, 'quantity-tshirt')" class="btn-primary bg-red-700 text-white text-sm py-2 px-4 rounded-full hover:bg-red-600 transition font-semibold flex-1">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product Card 3: Denim Jeans -->
+                    <div class="product-card bg-gray-50 border border-gray-200 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition duration-300 relative">
+                        <img src="https://placehold.co/600x400/9CA3AF/ffffff?text=Denim+Jeans" alt="Denim Jeans" class="w-full h-48 object-cover">
+                        <div id="login-overlay-jeans" class="login-required-overlay hidden">
+                            <div class="text-center text-white p-4">
+                                <p class="font-semibold mb-2">Please login to shop</p>
+                                <button onclick="navigateTo('login')" class="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition">
+                                    Login Now
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-semibold text-gray-900">Denim Jeans</h3>
+                            <p class="text-gray-600 mb-2">Classic denim, regular fit</p>
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="text-lg font-bold text-red-700">₱1,399.00</span>
+                            </div>
+                            <div class="flex items-center mb-3">
+                                <span class="text-sm text-gray-700 mr-2">Quantity:</span>
+                                <input type="number" min="1" value="1" class="quantity-input" id="quantity-jeans">
+                            </div>
+                            <div class="flex justify-between space-x-2">
+                                <button onclick="buyNow({ id: 'jeans-03', name: 'Denim Jeans', price: 1399.00 }, 'quantity-jeans')" class="btn-primary bg-gray-800 text-white text-sm py-2 px-4 rounded-full hover:bg-gray-700 transition font-semibold flex-1">
+                                    Buy Now
+                                </button>
+                                <button onclick="addToCart({ id: 'jeans-03', name: 'Denim Jeans', price: 1399.00 }, 'quantity-jeans')" class="btn-primary bg-red-700 text-white text-sm py-2 px-4 rounded-full hover:bg-red-600 transition font-semibold flex-1">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 4: Kuseil Basketball Shoes -->
+                    <div class="product-card bg-gray-50 border border-gray-200 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition duration-300 relative">
+                        <img src="https://placehold.co/600x400/5A3232/ffffff?text=Basketball+Shoes" alt="Kuseil Basketball Shoes" class="w-full h-48 object-cover">
+                        <div id="login-overlay-shoes" class="login-required-overlay hidden">
+                            <div class="text-center text-white p-4">
+                                <p class="font-semibold mb-2">Please login to shop</p>
+                                <button onclick="navigateTo('login')" class="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition">
+                                    Login Now
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-semibold text-gray-900">Kuseil Basketball Shoes</h3>
+                            <p class="text-gray-600 mb-2">High-performance, comfortable</p>
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="text-lg font-bold text-red-700">₱1,299.00</span>
+                            </div>
+                            <div class="flex items-center mb-3">
+                                <span class="text-sm text-gray-700 mr-2">Quantity:</span>
+                                <input type="number" min="1" value="1" class="quantity-input" id="quantity-shoes">
+                            </div>
+                            <div class="flex justify-between space-x-2">
+                                <button onclick="buyNow({ id: 'shoes-04', name: 'Kuseil Basketball Shoes', price: 1299.00 }, 'quantity-shoes')" class="btn-primary bg-gray-800 text-white text-sm py-2 px-4 rounded-full hover:bg-gray-700 transition font-semibold flex-1">
+                                    Buy Now
+                                </button>
+                                <button onclick="addToCart({ id: 'shoes-04', name: 'Kuseil Basketball Shoes', price: 1299.00 }, 'quantity-shoes')" class="btn-primary bg-red-700 text-white text-sm py-2 px-4 rounded-full hover:bg-red-600 transition font-semibold flex-1">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product Card 5: Premium Hoodie -->
+                    <div class="product-card bg-gray-50 border border-gray-200 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition duration-300 relative">
+                        <img src="https://placehold.co/600x400/6B7280/ffffff?text=Premium+Hoodie" alt="Premium Hoodie" class="w-full h-48 object-cover">
+                        <div id="login-overlay-hoodie" class="login-required-overlay hidden">
+                            <div class="text-center text-white p-4">
+                                <p class="font-semibold mb-2">Please login to shop</p>
+                                <button onclick="navigateTo('login')" class="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition">
+                                    Login Now
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-semibold text-gray-900">Premium Hoodie</h3>
+                            <p class="text-gray-600 mb-2">Soft fleece, cozy fit</p>
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="text-lg font-bold text-red-700">₱1,890.00</span>
+                            </div>
+                            <div class="flex items-center mb-3">
+                                <span class="text-sm text-gray-700 mr-2">Quantity:</span>
+                                <input type="number" min="1" value="1" class="quantity-input" id="quantity-hoodie">
+                            </div>
+                            <div class="flex justify-between space-x-2">
+                                <button onclick="buyNow({ id: 'hoodie-05', name: 'Premium Hoodie', price: 1890.00 }, 'quantity-hoodie')" class="btn-primary bg-gray-800 text-white text-sm py-2 px-4 rounded-full hover:bg-gray-700 transition font-semibold flex-1">
+                                    Buy Now
+                                </button>
+                                <button onclick="addToCart({ id: 'hoodie-05', name: 'Premium Hoodie', price: 1890.00 }, 'quantity-hoodie')" class="btn-primary bg-red-700 text-white text-sm py-2 px-4 rounded-full hover:bg-red-600 transition font-semibold flex-1">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product Card 6: Premium Cotton Pants -->
+                    <div class="product-card bg-gray-50 border border-gray-200 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition duration-300 relative">
+                        <img src="https://placehold.co/600x400/10B981/ffffff?text=Cotton+Pants" alt="Premium Cotton Pants" class="w-full h-48 object-cover">
+                        <div id="login-overlay-pants" class="login-required-overlay hidden">
+                            <div class="text-center text-white p-4">
+                                <p class="font-semibold mb-2">Please login to shop</p>
+                                <button onclick="navigateTo('login')" class="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition">
+                                    Login Now
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-semibold text-gray-900">Premium Cotton Pants</h3>
+                            <p class="text-gray-600 mb-2">Comfortable cotton, relaxed fit</p>
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="text-lg font-bold text-red-700">₱999.00</span>
+                            </div>
+                            <div class="flex items-center mb-3">
+                                <span class="text-sm text-gray-700 mr-2">Quantity:</span>
+                                <input type="number" min="1" value="1" class="quantity-input" id="quantity-pants">
+                            </div>
+                            <div class="flex justify-between space-x-2">
+                                <button onclick="buyNow({ id: 'pants-06', name: 'Premium Cotton Pants', price: 999.00 }, 'quantity-pants')" class="btn-primary bg-gray-800 text-white text-sm py-2 px-4 rounded-full hover:bg-gray-700 transition font-semibold flex-1">
+                                    Buy Now
+                                </button>
+                                <button onclick="addToCart({ id: 'pants-06', name: 'Premium Cotton Pants', price: 999.00 }, 'quantity-pants')" class="btn-primary bg-red-700 text-white text-sm py-2 px-4 rounded-full hover:bg-red-600 transition font-semibold flex-1">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+                <!-- Cart Message Box -->
+                <div id="cart-message-box" class="cart-message-box">
+                    Item added to cart!
+                </div>
+            </div>
+        </div>
+        
+        <!-- ===== 3. SHOPPING CART PAGE ===== -->
+        <div id="cart-page" class="page-section hidden">
+            <div class="bg-white p-10 shadow-xl rounded-lg max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold mb-3 text-gray-900">Your Shopping Cart</h2>
+                <div class="section-title-line"></div>
+                
+                <!-- Login Required Message for Cart -->
+                <div id="cart-login-required" class="text-center py-10 hidden">
+                    <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-6 max-w-md mx-auto">
+                        <h3 class="text-xl font-semibold text-yellow-800 mb-4">Login Required</h3>
+                        <p class="text-yellow-700 mb-4">Please login to view your cart and proceed with your purchase.</p>
+                        <button onclick="navigateTo('login')" class="bg-red-600 text-white px-6 py-2 rounded-md hover:bg-red-700 transition">
+                            Login Now
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="cart-content">
+                    <div id="cart-items" class="space-y-4">
+                        <!-- Cart items will be rendered here -->
+                    </div>
+                    
+                    <div id="cart-empty-message" class="text-center py-10 text-gray-500 hidden">
+                        Your cart is currently empty. <a href="#" onclick="navigateTo('shop'); return false;" class="text-red-700 hover:underline">Start shopping</a>!
+                    </div>
+                    
+                    <div id="cart-summary" class="mt-8 pt-4 border-t border-gray-200 space-y-3 hidden">
+                        <div class="flex justify-between text-xl font-bold text-gray-900">
+                            <span>Total:</span>
+                            <span id="cart-total">₱0.00</span>
+                        </div>
+                        <button onclick="navigateTo('checkout')" class="w-full bg-red-700 text-white font-semibold py-3 rounded-md shadow-lg hover:bg-red-600 transition duration-300">
+                            Proceed to Checkout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== 4. CHECKOUT PAGE ===== -->
+        <div id="checkout-page" class="page-section hidden">
+            <div class="bg-white p-10 shadow-xl rounded-lg max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold mb-3 text-gray-900">Checkout</h2>
+                <div class="section-title-line"></div>
+                
+                <!-- Login Required Message for Checkout -->
+                <div id="checkout-login-required" class="text-center py-10 hidden">
+                    <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-6 max-w-md mx-auto">
+                        <h3 class="text-xl font-semibold text-yellow-800 mb-4">Login Required</h3>
+                        <p class="text-yellow-700 mb-4">Please login to proceed with checkout.</p>
+                        <button onclick="navigateTo('login')" class="bg-red-600 text-white px-6 py-2 rounded-md hover:bg-red-700 transition">
+                            Login Now
+                        </button>
+                    </div>
+                </div>
+                
+                <form id="checkout-form" class="space-y-8 hidden">
+                    
+                    <!-- Shipping Address Section -->
+                    <div class="border border-gray-200 p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold mb-4 text-gray-900">1. Shipping Information</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="full-name" class="block text-sm font-medium text-gray-700">Full Name</label>
+                                <input type="text" id="full-name" required class="form-input" placeholder="Juan Dela Cruz">
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-sm font-medium text-gray-700">Phone Number</label>
+                                <input type="tel" id="phone" required class="form-input" placeholder="09XX-XXX-XXXX">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label for="address" class="block text-sm font-medium text-gray-700">Shipping Address</label>
+                                <textarea id="address" required rows="3" class="form-input" placeholder="House/Unit No., Street, Barangay, City/Province"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Payment Method Section -->
+                    <div class="border border-gray-200 p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold mb-4 text-gray-900">2. Select Payment Method</h3>
+                        <div class="space-y-4">
+                            
+                            <!-- Option: GCash -->
+                            <input type="radio" id="payment-gcash" name="payment-method" value="GCash" class="hidden" required>
+                            <label for="payment-gcash" class="flex items-center justify-between p-4 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-red-500 transition duration-150">
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-2xl" role="img" aria-label="GCash Icon">💰</span>
+                                    <span class="font-medium text-gray-900">GCash / Mobile Payment</span>
+                                </div>
+                                <span class="text-sm text-green-600 font-semibold">Instant</span>
+                            </label>
+
+                            <!-- Option: Cash on Delivery (COD) -->
+                            <input type="radio" id="payment-cod" name="payment-method" value="COD" class="hidden">
+                            <label for="payment-cod" class="flex items-center justify-between p-4 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-red-500 transition duration-150">
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-2xl" role="img" aria-label="Cash Icon">💵</span>
+                                    <span class="font-medium text-gray-900">Cash on Delivery (COD)</span>
+                                </div>
+                                <span class="text-sm text-red-500 font-semibold">Pay Upon Delivery</span>
+                            </label>
+                            
+                            <!-- Option: Credit/Debit Card -->
+                            <input type="radio" id="payment-card" name="payment-method" value="Card" class="hidden">
+                            <label for="payment-card" class="flex items-center justify-between p-4 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-red-500 transition duration-150">
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-2xl" role="img" aria-label="Card Icon">💳</span>
+                                    <span class="font-medium text-gray-900">Credit/Debit Card</span>
+                                </div>
+                                <span class="text-sm text-gray-500 font-semibold">Secure Payment</span>
+                            </label>
+
+                            <!-- Card Details Field (Conditional visibility in a real app) -->
+                            <div id="card-details-fields" class="p-4 border border-dashed border-gray-300 rounded-lg hidden">
+                                <p class="text-sm text-gray-500 mb-3">Card input is disabled for this prototype. Select COD or GCash.</p>
+                                <!-- In a real application, this would contain card number, expiry, CVV inputs -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Order Summary (Quick Review) -->
+                    <div class="border border-gray-200 p-6 rounded-lg bg-gray-50">
+                        <h3 class="text-xl font-semibold mb-4 text-gray-900">3. Final Order Summary</h3>
+                        <div class="flex justify-between text-lg font-medium">
+                            <span>Subtotal:</span>
+                            <span id="checkout-subtotal">₱0.00</span>
+                        </div>
+                        <div class="flex justify-between text-lg font-medium text-green-700">
+                            <span>Shipping (Free Over ₱100):</span>
+                            <span id="checkout-shipping">₱0.00</span>
+                        </div>
+                        <div class="flex justify-between text-2xl font-bold mt-4 border-t pt-2 border-red-200 text-red-700">
+                            <span>Total Payable:</span>
+                            <span id="checkout-total">₱0.00</span>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-gray-900 text-white font-semibold py-4 rounded-md shadow-xl hover:bg-red-800 transition duration-300">
+                        Place Order (₱<span id="place-order-total-display">0.00</span>)
+                    </button>
+                    <div id="checkout-message" class="text-center text-green-600 font-medium pt-2"></div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- ===== 5. ABOUT US PAGE ===== -->
+        <div id="about-page" class="page-section hidden">
+            <div class="bg-white p-10 shadow-xl rounded-lg max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold mb-3 text-gray-900">Our Story: The Kusei Vision</h2>
+                <div class="section-title-line"></div>
+                <p class="mb-6 text-gray-700 leading-relaxed">
+                "Kusei Apparel", derived from a concept meaning "emptiness" or "openness," inspires our design philosophy. We believe true style comes from simplicity and mindful consumption.
+                </p>
+                <p class="mb-8 text-gray-700 leading-relaxed">
+                    Founded in 2024, Kusei Apparel commits to ethical sourcing, transparent supply chains, and producing garments that prioritize both the planet and the wearer.
+                </p>
+
+                <h3 class="text-xl font-bold mb-4 border-b pb-2 text-gray-900">Core Values</h3>
+                <ul class="list-none space-y-3">
+                    <li class="flex items-start">
+                        <span class="text-red-700 font-bold mr-2 mt-1">•</span>
+                        <p class="text-gray-700"><strong class="text-gray-900">Minimalism:</strong> Clean lines and versatile designs.</p>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-red-700 font-bold mr-2 mt-1">•</span>
+                        <p class="text-gray-700"><strong class="text-gray-900">Sustainability:</strong> Using recycled and organic materials.</p>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-red-700 font-bold mr-2 mt-1">•</span>
+                        <p class="text-gray-700"><strong class="text-gray-900">Quality:</strong> Durability and comfort in every stitch.</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ===== 6. CONTACT PAGE ===== -->
+        <div id="contact-page" class="page-section hidden">
+            <div class="bg-white p-10 shadow-xl rounded-lg max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold mb-3 text-gray-900">Get In Touch</h2>
+                <div class="section-title-line"></div>
+                <p class="mb-8 text-gray-700 leading-relaxed">
+                    We'd love to hear from you. Whether it's a question about an order, a collaboration idea, or feedback on our latest collection, reach out!
+                </p>
+
+                <div class="space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center">
+                        <strong class="w-40 text-gray-900">Customer Service:</strong>
+                        <a href="mailto:support@kuseiapparel.com" class="text-blue-600 hover:text-red-700 transition">support@kuseiapparel.com</a>
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:items-center">
+                        <strong class="w-40 text-gray-900">Press Inquiries:</strong>
+                        <a href="mailto:media@kuseiapparel.com" class="text-blue-600 hover:text-red-700 transition">media@kuseiapparel.com</a>
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:items-center">
+                        <strong class="w-40 text-gray-900">Phone:</strong>
+                        <span class="text-gray-700">+1 (555) KUSEI-001</span>
+                    </div>
+                    <div class="pt-4">
+                        <strong class="block text-gray-900 mb-1">Headquarters:</strong>
+                        <p class="text-gray-700">456 Simplicity Lane, Garment City, CA 90210</p>
+                        <p class="text-sm text-gray-500 mt-2">Our team is available Monday to Friday: 9:00 AM - 5:00 PM (PST)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== 7. UPDATED AUTHENTICATION PAGE (Login/Register Combined) ===== -->
+        <div id="login-page" class="page-section hidden">
+            <div class="bg-white p-10 shadow-xl rounded-lg max-w-md mx-auto">
+                <h2 id="auth-title" class="text-3xl font-bold mb-3 text-gray-900 text-center">Sign In to Kusei</h2>
+                <div class="section-title-line mx-auto"></div>
+                
+                <form id="auth-form" class="space-y-6">
+                    <div id="name-field" class="hidden">
+                        <label for="auth-name" class="block text-sm font-medium text-gray-700">Full Name</label>
+                        <input type="text" id="auth-name" class="form-input" placeholder="Juan Dela Cruz">
+                    </div>
+                    <div>
+                        <label for="auth-email" class="block text-sm font-medium text-gray-700">Email Address</label>
+                        <input type="email" id="auth-email" required class="form-input" placeholder="you@example.com">
+                    </div>
+                    <div>
+                        <label for="auth-password" class="block text-sm font-medium text-gray-700">Password</label>
+                        <input type="password" id="auth-password" required minlength="6" class="form-input" placeholder="Minimum 6 characters">
+                    </div>
+                    <button id="auth-submit-button" type="submit" class="w-full bg-gray-900 text-white font-semibold py-3 rounded-md shadow-lg hover:bg-red-700 transition duration-300">
+                        Login
+                    </button>
+                    <p id="auth-toggle-text" class="text-center text-sm text-gray-500">
+                        Don't have an account? <a href="#" id="auth-toggle-link" class="text-red-700 hover:underline font-medium" onclick="toggleAuthMode(); return false;">Create one here</a>
+                    </p>
+                    <div id="auth-message" class="text-center font-medium"></div>
+                </form>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white mt-16 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm text-gray-400">
+            &copy; 2024 Kusei Apparel. All Rights Reserved. | Designed with Simplicity and Conscience.
+        </div>
+    </footer>
+
+    <script>
+        // Cart and Authentication functionality
+        let cart = [];
+        let authMode = 'login'; // Start with login mode
+        const SHIPPING_THRESHOLD = 100;
+        const SHIPPING_FEE = 15.00;
+        let buyNowProduct = null; // Track product for Buy Now flow
+
+        // Store users in localStorage (for demo purposes)
+        function getUsers() {
+            return JSON.parse(localStorage.getItem('kuseiUsers')) || [];
+        }
+
+        function saveUsers(users) {
+            localStorage.setItem('kuseiUsers', JSON.stringify(users));
+        }
+
+        // Check if user is logged in
+        function isLoggedIn() {
+            return localStorage.getItem('currentUser') !== null;
+        }
+
+        // --- CART FUNCTIONALITY ---
+        
+        function calculateCartTotal() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = subtotal >= SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+            const total = subtotal + shipping;
+            
+            return { subtotal, shipping, total };
+        }
+
+        function addToCart(product, quantityInputId) {
+            if (!isLoggedIn()) {
+                showCartMessage('Please login to add items to cart', 'bg-yellow-600');
+                navigateTo('login');
+                return;
+            }
+
+            const quantity = parseInt(document.getElementById(quantityInputId).value) || 1;
+            const existingItem = cart.find(item => item.id === product.id);
+            
+            if (existingItem) {
+                existingItem.quantity += quantity;
+            } else {
+                cart.push({ ...product, quantity: quantity });
+            }
+            
+            updateCartUI();
+            showCartMessage(`Added ${quantity} x ${product.name} (₱${(product.price * quantity).toFixed(2)})`);
+        }
+        
+        function buyNow(product, quantityInputId) {
+            if (!isLoggedIn()) {
+                showCartMessage('Please login to make a purchase', 'bg-yellow-600');
+                navigateTo('login');
+                return;
+            }
+
+            const quantity = parseInt(document.getElementById(quantityInputId).value) || 1;
+            const totalPrice = product.price * quantity;
+            
+            // Store the product for the checkout flow
+            buyNowProduct = { ...product, quantity: quantity };
+            
+            // Clear the cart and add only this product
+            cart = [buyNowProduct];
+            
+            // Navigate directly to checkout
+            navigateTo('checkout');
+            
+            // Show message
+            showCartMessage(`Proceeding to checkout with ${quantity} x ${product.name}`, 'bg-blue-600');
+        }
+        
+        function updateCartUI() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartEmptyMessage = document.getElementById('cart-empty-message');
+            const cartSummary = document.getElementById('cart-summary');
+            const cartCountElement = document.getElementById('cart-count');
+            const cartLoginRequired = document.getElementById('cart-login-required');
+            const cartContent = document.getElementById('cart-content');
+            
+            const totalQuantity = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const { subtotal, total } = calculateCartTotal();
+            
+            // 1. Update Cart Count in Header
+            cartCountElement.textContent = totalQuantity;
+            cartCountElement.classList.toggle('opacity-0', totalQuantity === 0);
+
+            // 2. Show/hide login required message
+            if (!isLoggedIn()) {
+                cartLoginRequired.classList.remove('hidden');
+                cartContent.classList.add('hidden');
+                return;
+            } else {
+                cartLoginRequired.classList.add('hidden');
+                cartContent.classList.remove('hidden');
+            }
+
+            // 3. Render Cart Items
+            cartItemsContainer.innerHTML = '';
+            if (cart.length === 0) {
+                cartEmptyMessage.classList.remove('hidden');
+                cartSummary.classList.add('hidden');
+                return;
+            }
+
+            cartEmptyMessage.classList.add('hidden');
+            cartSummary.classList.remove('hidden');
+
+            cart.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'flex items-center justify-between border-b py-3';
+                itemElement.innerHTML = `
+                    <div class="flex items-center space-x-4">
+                        <img src="https://placehold.co/80x80/94A3B8/ffffff?text=${item.name.replace(/ /g, '+')}" class="w-16 h-16 rounded-lg object-cover">
+                        <div>
+                            <p class="font-semibold text-gray-900">${item.name}</p>
+                            <p class="text-sm text-gray-500">Price: ₱${item.price.toFixed(2)}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <input type="number" min="1" value="${item.quantity}" onchange="updateItemQuantity('${item.id}', this.value)" 
+                               class="w-16 text-center border rounded-md p-1 text-gray-800">
+                        <span class="font-bold text-red-700 w-20 text-right">₱${(item.price * item.quantity).toFixed(2)}</span>
+                        <button onclick="removeItem('${item.id}')" class="text-gray-400 hover:text-red-500 transition">
+                            <!-- SVG Trash Icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5">
+                                <path fill-rule="evenodd" d="M16.5 4.478v.227a48.84 48.84 0 0 1 3.255.334.75.75 0 0 0 .75-.706 1.5 1.5 0 0 0-1.5-1.5c-1.396 0-2.28 0-3.375 0V1.5a.75.75 0 0 0-1.5 0v1.5H9.75V1.5a.75.75 0 0 0-1.5 0v1.5H4.5a1.5 1.5 0 0 0-1.5 1.5.75.75 0 0 0 .75.706 48.855 48.855 0 0 1 3.255-.334v-.227h3.75V4.478h3.75zM12 2.25a.75.75 0 0 1 .75.75v1.5H11.25V3a.75.75 0 0 1 .75-.75zM6 6.75A.75.75 0 0 0 6.75 6h10.5a.75.75 0 0 0 .75-.75V5.25a.75.75 0 0 0-.75-.75H6.75a.75.75 0 0 0-.75.75v.75zm1.5 1.5v9.75a.75.75 0 0 0 1.5 0v-9.75h-1.5zM16.5 8.25v9.75a.75.75 0 0 0 1.5 0v-9.75h-1.5zM10.5 8.25v9.75a.75.75 0 0 0 1.5 0v-9.75h-1.5z"/>
+                            </svg>
+                        </button>
+                    </div>
+                `;
+                cartItemsContainer.appendChild(itemElement);
+            });
+
+            // 4. Update Summary
+            document.getElementById('cart-total').textContent = `₱${total.toFixed(2)}`;
+            
+            // 5. Update Checkout Page Summary
+            updateCheckoutSummary();
+        }
+        
+        function updateItemQuantity(itemId, quantity) {
+            if (!isLoggedIn()) {
+                showCartMessage('Please login to modify cart', 'bg-yellow-600');
+                navigateTo('login');
+                return;
+            }
+
+            const newQuantity = parseInt(quantity);
+            const item = cart.find(item => item.id === itemId);
+            if (item && newQuantity >= 1) {
+                item.quantity = newQuantity;
+                updateCartUI();
+            }
+        }
+        
+        function removeItem(itemId) {
+            if (!isLoggedIn()) {
+                showCartMessage('Please login to modify cart', 'bg-yellow-600');
+                navigateTo('login');
+                return;
+            }
+
+            cart = cart.filter(item => item.id !== itemId);
+            updateCartUI();
+            showCartMessage('Item removed from cart.', 'bg-red-500');
+        }
+
+        function showCartMessage(message, colorClass = 'bg-green-600') {
+            const box = document.getElementById('cart-message-box');
+            if (box) {
+                box.textContent = message;
+                box.className = `cart-message-box ${colorClass} opacity-100`;
+                
+                setTimeout(() => {
+                    box.classList.remove('opacity-100');
+                    box.classList.add('opacity-0');
+                }, 3000); // Hide after 3 seconds
+            }
+        }
+        
+        // --- CHECKOUT LOGIC ---
+        
+        function updateCheckoutSummary() {
+            if (document.getElementById('checkout-page').classList.contains('hidden')) return;
+
+            const checkoutLoginRequired = document.getElementById('checkout-login-required');
+            const checkoutForm = document.getElementById('checkout-form');
+
+            // Show/hide login required message for checkout
+            if (!isLoggedIn()) {
+                checkoutLoginRequired.classList.remove('hidden');
+                checkoutForm.classList.add('hidden');
+                return;
+            } else {
+                checkoutLoginRequired.classList.add('hidden');
+                checkoutForm.classList.remove('hidden');
+            }
+
+            const { subtotal, shipping, total } = calculateCartTotal();
+            
+            document.getElementById('checkout-subtotal').textContent = `₱${subtotal.toFixed(2)}`;
+            document.getElementById('checkout-shipping').textContent = shipping === 0 ? 'FREE' : `₱${shipping.toFixed(2)}`;
+            
+            document.getElementById('checkout-total').textContent = `₱${total.toFixed(2)}`;
+            document.getElementById('place-order-total-display').textContent = total.toFixed(2);
+        }
+
+        function handleCheckout(e) {
+            e.preventDefault();
+            
+            if (!isLoggedIn()) {
+                showCartMessage('Please login to complete checkout', 'bg-yellow-600');
+                navigateTo('login');
+                return;
+            }
+
+            const selectedPayment = document.querySelector('input[name="payment-method"]:checked');
+            const msgElement = document.getElementById('checkout-message');
+            
+            if (cart.length === 0) {
+                msgElement.textContent = 'Your cart is empty. Please add items before checking out.';
+                msgElement.classList.remove('text-green-600');
+                msgElement.classList.add('text-red-600');
+                return;
+            }
+
+            if (!selectedPayment) {
+                msgElement.textContent = 'Please select a payment method.';
+                msgElement.classList.remove('text-green-600');
+                msgElement.classList.add('text-red-600');
+                return;
+            }
+
+            const paymentMethod = selectedPayment.value;
+            const totalAmount = document.getElementById('checkout-total').textContent;
+
+            msgElement.classList.remove('text-red-600');
+            msgElement.classList.add('text-green-600');
+
+            // Create order record
+            const order = createOrderRecord(paymentMethod, totalAmount);
+
+            // Simulate Order Placement
+            if (paymentMethod === 'COD') {
+                msgElement.textContent = `Order placed successfully! Total ${totalAmount}. Please prepare cash for Cash on Delivery.`;
+            } else if (paymentMethod === 'GCash') {
+                msgElement.textContent = `Order placed successfully! Total ${totalAmount}. Redirecting to GCash for payment... (Simulated)`;
+            } else { // Card (though disabled for this prototype)
+                msgElement.textContent = `Order placed successfully! Total ${totalAmount}. Card payment processed.`;
+            }
+
+            console.log(`Order Placed: Total ${totalAmount}, Payment: ${paymentMethod}`);
+            console.log('Order Details:', order);
+            
+            // Clear the cart after successful order simulation
+            cart = [];
+            buyNowProduct = null;
+            setTimeout(() => {
+                updateCartUI();
+                navigateTo('home');
+                msgElement.textContent = '';
+                showCartMessage('Thank you for your order!', 'bg-blue-600');
+            }, 3000);
+        }
+
+        // Create order record
+        function createOrderRecord(paymentMethod, totalAmount) {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const orderId = 'ORD-' + Date.now().toString().slice(-6);
+            
+            const order = {
+                id: orderId,
+                userId: currentUser.id,
+                userName: currentUser.name,
+                userEmail: currentUser.email,
+                items: [...cart],
+                shippingAddress: document.getElementById('address').value,
+                phone: document.getElementById('phone').value,
+                paymentMethod: paymentMethod,
+                total: totalAmount,
+                status: 'pending',
+                orderDate: new Date().toISOString()
+            };
+            
+            // Save order to localStorage
+            const orders = JSON.parse(localStorage.getItem('kuseiOrders')) || [];
+            orders.push(order);
+            localStorage.setItem('kuseiOrders', JSON.stringify(orders));
+            
+            return order;
+        }
+
+        // --- AUTHENTICATION LOGIC ---
+        
+        function toggleAuthMode() {
+            const isLogin = authMode === 'login';
+            authMode = isLogin ? 'register' : 'login';
+            
+            // Toggle UI elements
+            document.getElementById('auth-title').textContent = isLogin ? 'Create Your Account' : 'Sign In to Kusei';
+            document.getElementById('name-field').classList.toggle('hidden', !isLogin);
+            document.getElementById('auth-submit-button').textContent = isLogin ? 'Register Account' : 'Login';
+            document.getElementById('auth-toggle-link').textContent = isLogin ? 'Login instead' : 'Create one here';
+            
+            // Toggle button color
+            document.getElementById('auth-submit-button').classList.toggle('bg-red-700', isLogin);
+            document.getElementById('auth-submit-button').classList.toggle('bg-gray-900', !isLogin);
+            
+            // Clear message/inputs for clarity
+            document.getElementById('auth-message').textContent = '';
+            document.getElementById('auth-message').className = 'text-center font-medium';
+            document.getElementById('auth-password').value = '';
+            
+            // Set required attribute for name field only in register mode
+            document.getElementById('auth-name').required = isLogin;
+        }
+
+        function handleAuth(e) {
+            e.preventDefault();
+            const email = document.getElementById('auth-email').value;
+            const password = document.getElementById('auth-password').value;
+            const name = document.getElementById('auth-name').value;
+            const msgElement = document.getElementById('auth-message');
+            
+            if (authMode === 'login') {
+                msgElement.textContent = 'Logging in...';
+                msgElement.className = 'text-center text-blue-600 font-medium';
+            } else {
+                msgElement.textContent = 'Creating account...';
+                msgElement.className = 'text-center text-blue-600 font-medium';
+            }
+
+            // Simple validation
+            if (!email || !password) {
+                msgElement.textContent = 'Please fill in all required fields.';
+                msgElement.className = 'text-center text-red-600 font-medium';
+                return;
+            }
+
+            if (authMode === 'register' && !name) {
+                msgElement.textContent = 'Please provide your full name.';
+                msgElement.className = 'text-center text-red-600 font-medium';
+                return;
+            }
+
+            if (password.length < 6) {
+                msgElement.textContent = 'Password must be at least 6 characters long.';
+                msgElement.className = 'text-center text-red-600 font-medium';
+                return;
+            }
+
+            setTimeout(() => {
+                if (authMode === 'login') {
+                    // Login logic
+                    const users = getUsers();
+                    const user = users.find(u => u.email === email && u.password === password);
+                    
+                    if (user) {
+                        msgElement.textContent = 'Login successful! Redirecting...';
+                        msgElement.className = 'text-center text-green-600 font-medium';
+                        
+                        // Store current user session
+                        localStorage.setItem('currentUser', JSON.stringify(user));
+                        updateAuthUI(true, user.name);
+                        updateShopPageLoginStatus();
+                        
+                        setTimeout(() => {
+                            navigateTo('home');
+                        }, 1500);
+                    } else {
+                        msgElement.textContent = 'Invalid email or password. Please try again.';
+                        msgElement.className = 'text-center text-red-600 font-medium';
+                    }
+                } else {
+                    // Registration logic
+                    const users = getUsers();
+                    
+                    // Check if user already exists
+                    if (users.find(u => u.email === email)) {
+                        msgElement.textContent = 'This email is already registered. Please login instead.';
+                        msgElement.className = 'text-center text-red-600 font-medium';
+                        return;
+                    }
+
+                    // Add new user
+                    const newUser = {
+                        id: Date.now().toString(),
+                        name: name,
+                        email: email,
+                        password: password,
+                        createdAt: new Date().toISOString()
+                    };
+                    
+                    users.push(newUser);
+                    saveUsers(users);
+                    
+                    msgElement.textContent = 'Account created successfully! Redirecting...';
+                    msgElement.className = 'text-center text-green-600 font-medium';
+                    
+                    // Store current user session
+                    localStorage.setItem('currentUser', JSON.stringify(newUser));
+                    updateAuthUI(true, newUser.name);
+                    updateShopPageLoginStatus();
+                    
+                    setTimeout(() => {
+                        navigateTo('home');
+                    }, 1500);
+                }
+            }, 1000);
+        }
+
+        // Update shop page based on login status
+        function updateShopPageLoginStatus() {
+            const loggedIn = isLoggedIn();
+            const overlayIds = [
+                'login-overlay-cap',
+                'login-overlay-tshirt',
+                'login-overlay-jeans',
+                'login-overlay-shoes',
+                'login-overlay-hoodie',
+                'login-overlay-pants'
+            ];
+            
+            overlayIds.forEach(id => {
+                const overlay = document.getElementById(id);
+                if (overlay) {
+                    if (loggedIn) {
+                        overlay.classList.add('hidden');
+                    } else {
+                        overlay.classList.remove('hidden');
+                    }
+                }
+            });
+        }
+
+        // Check if user is already logged in
+        function checkExistingSession() {
+            const currentUser = localStorage.getItem('currentUser');
+            if (currentUser) {
+                const user = JSON.parse(currentUser);
+                updateAuthUI(true, user.name);
+                updateShopPageLoginStatus();
+            } else {
+                updateShopPageLoginStatus();
+            }
+        }
+
+        function updateAuthUI(loggedIn, displayName = '') {
+            const authLinks = document.getElementById('auth-links');
+            const userLinks = document.getElementById('user-links');
+            const userDisplay = document.getElementById('user-display');
+            
+            if (loggedIn) {
+                authLinks.classList.add('hidden');
+                userLinks.classList.remove('hidden');
+                userDisplay.textContent = `Welcome, ${displayName}!`;
+            } else {
+                authLinks.classList.remove('hidden');
+                userLinks.classList.add('hidden');
+            }
+        }
+
+        function logoutUser() {
+            localStorage.removeItem('currentUser');
+            updateAuthUI(false);
+            updateShopPageLoginStatus();
+            navigateTo('home');
+        }
+
+        // --- NAVIGATION LOGIC ---
+
+        const pages = ['home', 'shop', 'about', 'contact', 'login', 'cart', 'checkout'];
+        const pageSections = {};
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        pages.forEach(page => {
+            pageSections[page] = document.getElementById(`${page}-page`);
+        });
+
+        function navigateTo(pageId) {
+            // Pre-navigation check/action
+            if (pageId === 'cart') {
+                updateCartUI(); // Ensure cart view is fresh
+            } else if (pageId === 'checkout') {
+                 if (cart.length === 0) {
+                     showCartMessage('Cannot proceed: Your cart is empty.', 'bg-red-500');
+                     return; 
+                 }
+                updateCheckoutSummary(); // Ensure summary is calculated
+            } else if (pageId === 'login') {
+                // When navigating to the authentication page, ensure it starts in login mode
+                if (authMode !== 'login') {
+                    toggleAuthMode();
+                }
+            } else if (pageId === 'shop') {
+                updateShopPageLoginStatus();
+            }
+
+            // 1. Hide all pages
+            pages.forEach(page => {
+                if (pageSections[page]) {
+                    pageSections[page].classList.add('hidden');
+                }
+            });
+
+            // 2. Show the requested page
+            const targetPage = pageSections[pageId];
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+                window.scrollTo(0, 0); // Scroll to top on navigation
+                window.location.hash = pageId; // Update hash for history
+            }
+
+            // 3. Update active link styling
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-page') === pageId) {
+                    link.classList.add('active');
+                }
+            });
+        }
+        
+        // Expose to window for inline calls
+        window.addToCart = addToCart;
+        window.buyNow = buyNow;
+        window.updateItemQuantity = updateItemQuantity;
+        window.removeItem = removeItem;
+        window.logoutUser = logoutUser;
+        window.toggleAuthMode = toggleAuthMode;
+        window.navigateTo = navigateTo;
+
+        // --- INITIALIZATION ---
+        window.addEventListener('load', () => {
+            // Attach form listeners
+            document.getElementById('auth-form').addEventListener('submit', handleAuth);
+            document.getElementById('checkout-form').addEventListener('submit', handleCheckout);
+
+            // Check if a specific hash is present (e.g., #about)
+            const hash = window.location.hash.replace('#', '');
+            if (pages.includes(hash)) {
+                navigateTo(hash);
+            } else {
+                navigateTo('home'); // Default to home page
+            }
+
+            // Simple hash change listener for back/forward browser buttons
+            window.addEventListener('hashchange', () => {
+                const newHash = window.location.hash.replace('#', '');
+                if (pages.includes(newHash)) {
+                    navigateTo(newHash);
+                } else if (newHash === '') {
+                    navigateTo('home');
+                }
+            });
+            
+            // Initial cart UI update and session check
+            updateCartUI();
+            checkExistingSession();
+        });
+    </script>
+</body>
+</html>
